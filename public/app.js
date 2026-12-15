@@ -97,17 +97,20 @@ async function createDoc(content = '<p></p>', title = 'Untitled document') {
 }
 async function openShare() {
   if (!app.current || app.current.owner !== app.user) return;
-  const shared = app.current.sharedWith || [];
-  const choices = app.users.filter(u => u.id !== app.user && !shared.includes(u.id));
-  $('#shareSelect').innerHTML = choices.length ? choices.map(u => `<option value="${u.id}">${escapeHtml(u.name)}</option>`).join('') : '<option value="">Everyone already has access</option>';
-  $('#grantShare').disabled = !choices.length; renderPeople(); els.dialog.showModal();
+  renderPeople(); syncShareControls(); els.dialog.showModal();
 }
 function renderPeople() {
   const d = app.current; const ids = [d.owner, ...(d.sharedWith || [])];
   $('#peopleList').innerHTML = ids.map(id => `<div class="person-row"><span class="avatar">${user(id).initials}</span><div class="person-info"><div class="person-name">${escapeHtml(user(id).name)}${id === app.user ? ' (you)' : ''}</div><div class="person-role">${id === d.owner ? 'Owner' : 'Can edit'}</div></div>${id !== d.owner ? `<button class="remove-access" data-remove="${id}">Remove</button>` : ''}</div>`).join('');
 }
-$('#grantShare').addEventListener('click', async e => { e.preventDefault(); const id = $('#shareSelect').value; if (!id || !await flushSave()) return; try { const updated = await request(`/api/documents/${app.current.id}/share`, { method: 'POST', body: JSON.stringify({ userId: id }) }); await refresh(); app.current = app.docs.find(d => d.id === updated.id); renderPeople(); showToast(`Shared with ${user(id).name}`); } catch (err) { showToast(err.message); } });
-$('#peopleList').addEventListener('click', async e => { const id = e.target.dataset.remove; if (!id || !await flushSave()) return; try { await request(`/api/documents/${app.current.id}/share`, { method: 'POST', body: JSON.stringify({ userId: id, action: 'remove' }) }); await refresh(); app.current = app.docs.find(d => d.id === app.current?.id); renderPeople(); showToast(`Removed ${user(id).name}`); } catch (err) { showToast(err.message); } });
+function syncShareControls() {
+  const shared = app.current?.sharedWith || [];
+  const choices = app.users.filter(u => u.id !== app.user && !shared.includes(u.id));
+  $('#shareSelect').innerHTML = choices.length ? choices.map(u => `<option value="${u.id}">${escapeHtml(u.name)}</option>`).join('') : '<option value="">Everyone already has access</option>';
+  $('#grantShare').disabled = !choices.length;
+}
+$('#grantShare').addEventListener('click', async e => { e.preventDefault(); const id = $('#shareSelect').value; if (!id || !await flushSave()) return; try { const updated = await request(`/api/documents/${app.current.id}/share`, { method: 'POST', body: JSON.stringify({ userId: id }) }); await refresh(); app.current = app.docs.find(d => d.id === updated.id); renderPeople(); syncShareControls(); showToast(`Shared with ${user(id).name}`); } catch (err) { syncShareControls(); showToast(err.message); } });
+$('#peopleList').addEventListener('click', async e => { const id = e.target.dataset.remove; if (!id || !await flushSave()) return; try { await request(`/api/documents/${app.current.id}/share`, { method: 'POST', body: JSON.stringify({ userId: id, action: 'remove' }) }); await refresh(); app.current = app.docs.find(d => d.id === app.current?.id); renderPeople(); syncShareControls(); showToast(`Removed ${user(id).name}`); } catch (err) { syncShareControls(); showToast(err.message); } });
 document.addEventListener('click', e => { const open = e.target.closest('[data-open]'); if (open) goToDocument(open.dataset.open); });
 $('#newDoc').addEventListener('click', () => createDoc()); $('#welcomeNew').addEventListener('click', () => createDoc()); $('#emptyNew').addEventListener('click', () => createDoc());
 $('#shareCta').addEventListener('click', openShare); $('#shareButton').addEventListener('click', openShare);

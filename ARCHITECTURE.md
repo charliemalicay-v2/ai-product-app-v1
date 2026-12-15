@@ -6,8 +6,8 @@ Folio focuses on a short path from a blank page to shared work. The interface op
 
 ## Implementation
 
-- **Frontend:** semantic HTML, responsive CSS, and plain browser JavaScript. `contenteditable` keeps the editor lightweight and supports the requested basic formatting without a large editor dependency.
-- **Backend:** Node's built-in HTTP server provides JSON endpoints for users, documents, and share changes. The current identity is passed as a demo user ID and validated against the seed list.
+- **Frontend:** semantic HTML in `public/index.html`, responsive rules in `public/styles.css`, and browser logic in `public/app.js` with Markdown conversion in `public/markdown.js`. `contenteditable` keeps the editor lightweight and supports the requested basic formatting without a large editor dependency.
+- **Backend:** `src/app.js` provides the local Node HTTP server and JSON API endpoints for users, documents, and share changes. `api/[...path].js` exports the API handler as the Vercel function entry point. The current identity is passed as a demo user ID and validated against the seed list.
 - **Persistence:** a JSON file stores document title, HTML content, owner, shared user IDs, and timestamps. It makes the local demo easy to run with no database install. Vercel writes to instance-local temporary storage to avoid write failures; durable deployed persistence requires a configured database.
 - **Import:** `.txt` and `.md` files up to 1 MB become new documents. Text and Markdown-derived markup are escaped before insertion.
 - **Access:** owners and explicitly shared users can read documents. Shared users can edit body content; only the owner can rename or change sharing. Unshared users receive a 403 response.
@@ -18,4 +18,4 @@ The implementation prioritizes the end-to-end document lifecycle, visible access
 
 ## Deployment status
 
-Vercel serves `public/` through its static CDN and sends `/api/*` to the Node function in `api/[...path].js`. Deployed JSON data lives only in Vercel temporary storage until a managed database is configured. See `SUBMISSION.md` for the current delivery scope.
+The production app is live at [ai-product-app-v1.vercel.app](https://ai-product-app-v1.vercel.app/). The Vercel project uses the Other framework preset and the repository root, serves `public/` as static assets, and sends `/api/*` to `api/[...path].js`. The `src/app.js` module is shared code rather than a Vercel function entry point. Deployed JSON data lives only in Vercel temporary storage until a managed database is configured. See `SUBMISSION.md` for the current delivery scope.
