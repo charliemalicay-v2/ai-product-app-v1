@@ -41,7 +41,10 @@ function api(req, res, url) {
   }).catch(e => send(res, 400, { error: e.message }));
   const match = url.pathname.match(/^\/api\/documents\/([^/]+)(?:\/(share))?$/);
   if (match) {
-    const doc = db.documents.find(d => d.id === decodeURIComponent(match[1]));
+    let documentId;
+    try { documentId = decodeURIComponent(match[1]); }
+    catch { return send(res, 400, { error: 'Malformed document ID.' }); }
+    const doc = db.documents.find(d => d.id === documentId);
     if (!doc) return send(res, 404, { error: 'Document not found.' });
     if (req.method === 'GET' && !match[2]) return canAccess(doc, user) ? send(res, 200, doc) : send(res, 403, { error: 'You do not have access to this document.' });
     if (!canAccess(doc, user)) return send(res, 403, { error: 'You do not have access to this document.' });
@@ -65,7 +68,9 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=u
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   if (url.pathname.startsWith('/api/')) return api(req, res, url);
-  const requested = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname);
+  let requested;
+  try { requested = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname); }
+  catch { return send(res, 400, 'Malformed path.', 'text/plain; charset=utf-8'); }
   const file = path.resolve(ROOT, 'public', `.${requested}`);
   if (!file.startsWith(path.resolve(ROOT, 'public') + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
   fs.readFile(file, (err, data) => err ? send(res, 404, 'Not found', 'text/plain') : send(res, 200, data, MIME[path.extname(file)] || 'application/octet-stream'));
