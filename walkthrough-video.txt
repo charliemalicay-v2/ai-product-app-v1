@@ -1,5 +1,6 @@
 Walkthrough video URL: Pending user recording.
 Google Drive folder URL: https://drive.google.com/drive/folders/1tUKMTc3bGs0ABtl6hDfqYWYoXAf6r0z9?usp=sharing
+Recording script: WALKTHROUGH_SCRIPT.md
 
 Suggested 3–5 minute outline:
 1. Introduce Folio and open the production app.

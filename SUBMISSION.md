@@ -9,6 +9,7 @@
 - `README.md` — local setup, demo accounts, and product limits
 - `ARCHITECTURE.md` — product and engineering choices
 - `AI_WORKFLOW.md` — AI use and verification note
+- `WALKTHROUGH_SCRIPT.md` — timed 3–5 minute narration and screen actions
 - `walkthrough-video.txt` — recording status and outline
 
 ## Review links
