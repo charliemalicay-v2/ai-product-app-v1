@@ -16,7 +16,7 @@
 
 - Live product URL: [https://ai-product-app-v1.vercel.app/](https://ai-product-app-v1.vercel.app/)
 - Google Drive folder: [Project folder](https://drive.google.com/drive/folders/1tUKMTc3bGs0ABtl6hDfqYWYoXAf6r0z9?usp=sharing)
-- Walkthrough video: **Recording pending; user is taking over the recording.**
+- Walkthrough video: [Loom demo](https://www.loom.com/share/197161ed2891429595383c86ce05eba2)
 
 ## Accounts
 
@@ -26,6 +26,6 @@ Use Alex Morgan (`alex`) or Jules Kim (`jules`) to see owner and shared access. 
 
 Working and verified in the live production app: create, rename, rich-text edit, autosave/reopen, `.txt`/`.md` import, seeded-user sharing, and owned/shared distinction. The browser walkthrough covered Alex, Jules, and Sam; granting Sam updates the selector and disables the grant button when everyone has access, while revoking Sam restores the option and re-enables the button. Sam then sees an empty workspace. The production app is deployed on Vercel. Local JSON storage persists across restarts; deployed JSON data uses temporary instance storage and is not durable across cold starts or shared among instances.
 
-Pending: user-recorded walkthrough. The project folder is available in [Google Drive](https://drive.google.com/drive/folders/1tUKMTc3bGs0ABtl6hDfqYWYoXAf6r0z9?usp=sharing). Real authentication and durable multi-instance-safe production storage are outside this demo's current scope.
+The walkthrough video is recorded and available on [Loom](https://www.loom.com/share/197161ed2891429595383c86ce05eba2). The project folder is available in [Google Drive](https://drive.google.com/drive/folders/1tUKMTc3bGs0ABtl6hDfqYWYoXAf6r0z9?usp=sharing). Real authentication and durable multi-instance-safe production storage are outside this demo's current scope.
 
 Next: connect a managed database for durable production storage and replace demo identities with an authenticated setup if the deployment environment supports it.

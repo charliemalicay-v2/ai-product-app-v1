@@ -1,4 +1,4 @@
-Walkthrough video URL: Pending user recording.
+Walkthrough video URL: https://www.loom.com/share/197161ed2891429595383c86ce05eba2
 Google Drive folder URL: https://drive.google.com/drive/folders/1tUKMTc3bGs0ABtl6hDfqYWYoXAf6r0z9?usp=sharing
 Recording script: WALKTHROUGH_SCRIPT.md
 
@@ -10,4 +10,4 @@ Suggested 3–5 minute outline:
 5. Revoke Sam's access, show the selector re-enable, and confirm Sam's workspace is empty.
 6. Close with the seeded-identity and temporary-storage limitations.
 
-Recording is pending while the user records it. Once recorded, replace the status line above with a direct video link.
+The video demo is recorded and hosted on Loom. See the timed narration and screen actions in WALKTHROUGH_SCRIPT.md.
