@@ -1,3 +1,3 @@
-const { apiHandler } = require('../src/server');
+const { apiHandler } = require('../src/app');
 
 module.exports = apiHandler;

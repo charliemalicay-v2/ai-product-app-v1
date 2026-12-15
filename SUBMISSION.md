@@ -1,6 +1,6 @@
 # Submission contents
 
-- `server.js` — Node HTTP API, persistence, seed users, and access rules
+- `src/app.js` — Node HTTP API, persistence, seed users, and access rules
 - `public/` — responsive Folio document workspace
 - `test/access.test.js` — automated access-control test
 - `README.md` — local setup, demo accounts, and product limits
