@@ -1,0 +1,8 @@
+Walkthrough video URL: Not recorded yet.
+
+Suggested recording outline (3–5 minutes):
+1. Switch between Alex, Jules, and Sam to show owned/shared access.
+2. Create a document, format text, rename it, and refresh/reopen.
+3. Import a .txt or .md file and share a document with a teammate.
+4. Explain the deliberate scope cuts and the JSON persistence choice.
+5. Describe where Codex accelerated the work and how access behavior was verified.

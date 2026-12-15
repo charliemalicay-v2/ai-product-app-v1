@@ -1,0 +1,26 @@
+{
+  "documents": [
+    {
+      "id": "welcome-note",
+      "title": "A clearer way to work together",
+      "content": "<h1>A clearer way to work together</h1><p>Good work happens when the next step is easy to find.</p><p>This is your shared writing space. Try the toolbar, rename this document, or invite a teammate to shape the next draft.</p><h2>Start with the useful part</h2><ul><li>Write the decision down</li><li>Give every idea a clear owner</li><li>Keep the next step visible</li></ul><p><strong>Small note:</strong> changes save automatically as you write.</p>",
+      "owner": "alex",
+      "sharedWith": [
+        "jules"
+      ],
+      "createdAt": "2026-12-15T05:40:12.270Z",
+      "updatedAt": "2026-12-15T05:40:12.271Z"
+    },
+    {
+      "id": "launch-brief",
+      "title": "Launch brief · Field Notes",
+      "content": "<h1>Field Notes launch brief</h1><p><em>Working draft</em> for the first release.</p><h2>What we are solving</h2><p>Teams lose momentum when useful context lives in too many places. Give them one calm place to create and share a working document.</p><h2>Next steps</h2><ol><li>Review the onboarding flow</li><li>Collect feedback from the pilot group</li></ol>",
+      "owner": "jules",
+      "sharedWith": [
+        "alex"
+      ],
+      "createdAt": "2026-12-15T05:40:12.271Z",
+      "updatedAt": "2026-12-15T05:40:12.271Z"
+    }
+  ]
+}
