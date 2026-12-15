@@ -8,7 +8,7 @@ Folio focuses on a short path from a blank page to shared work. The interface op
 
 - **Frontend:** semantic HTML, responsive CSS, and plain browser JavaScript. `contenteditable` keeps the editor lightweight and supports the requested basic formatting without a large editor dependency.
 - **Backend:** Node's built-in HTTP server provides JSON endpoints for users, documents, and share changes. The current identity is passed as a demo user ID and validated against the seed list.
-- **Persistence:** a JSON file stores document title, HTML content, owner, shared user IDs, and timestamps. It makes the demo easy to run with no database install.
+- **Persistence:** a JSON file stores document title, HTML content, owner, shared user IDs, and timestamps. It makes the local demo easy to run with no database install. Vercel writes to instance-local temporary storage to avoid write failures; durable deployed persistence requires a configured database.
 - **Import:** `.txt` and `.md` files up to 1 MB become new documents. Text and Markdown-derived markup are escaped before insertion.
 - **Access:** owners and explicitly shared users can read documents. Shared users can edit body content; only the owner can rename or change sharing. Unshared users receive a 403 response.
 
@@ -18,4 +18,4 @@ The implementation prioritizes the end-to-end document lifecycle, visible access
 
 ## Deployment status
 
-The code is prepared to run as a single Node web service with a persistent disk. A public deployment requires a hosting account and persistent storage configuration; no live URL is included yet. See `SUBMISSION.md` for outstanding handoff items.
+Vercel serves `public/` through its static CDN and sends `/api/*` to the Node function in `api/[...path].js`. Deployed JSON data lives only in Vercel temporary storage until a managed database is configured. See `SUBMISSION.md` for the current delivery scope.

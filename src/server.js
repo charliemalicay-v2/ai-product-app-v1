@@ -1,10 +1,11 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 const { URL } = require('node:url');
 
-const ROOT = __dirname;
-const DATA_DIR = process.env.FOLIO_DATA_DIR || path.join(ROOT, 'data');
+const ROOT = path.resolve(__dirname, '..');
+const DATA_DIR = process.env.FOLIO_DATA_DIR || (process.env.VERCEL ? path.join(os.tmpdir(), 'folio-data') : path.join(ROOT, 'data'));
 const DB_FILE = path.join(DATA_DIR, 'documents.json');
 const USERS = [{ id: 'alex', name: 'Alex Morgan', initials: 'AM' }, { id: 'jules', name: 'Jules Kim', initials: 'JK' }, { id: 'sam', name: 'Sam Rivera', initials: 'SR' }];
 const now = () => new Date().toISOString();
@@ -23,7 +24,14 @@ function readDb() {
 function writeDb(db) { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2)); }
 function canAccess(doc, user) { return doc.owner === user || doc.sharedWith.includes(user); }
 function send(res, status, body, type = 'application/json; charset=utf-8') { res.writeHead(status, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' }); res.end(type.startsWith('application/json') ? JSON.stringify(body) : body); }
-function bodyOf(req) { return new Promise((resolve, reject) => { let raw = ''; req.on('data', c => { raw += c; if (raw.length > 2_000_000) reject(new Error('Request too large')); }); req.on('end', () => { try { resolve(raw ? JSON.parse(raw) : {}); } catch { reject(new Error('Invalid JSON')); } }); req.on('error', reject); }); }
+function bodyOf(req) {
+  try {
+    const parsed = req.body;
+    if (parsed && typeof parsed === 'object' && !Buffer.isBuffer(parsed)) return Promise.resolve(parsed);
+    if (typeof parsed === 'string') return Promise.resolve(parsed ? JSON.parse(parsed) : {});
+  } catch { return Promise.reject(new Error('Invalid JSON')); }
+  return new Promise((resolve, reject) => { let raw = ''; req.on('data', c => { raw += c; if (raw.length > 2_000_000) reject(new Error('Request too large')); }); req.on('end', () => { try { resolve(raw ? JSON.parse(raw) : {}); } catch { reject(new Error('Invalid JSON')); } }); req.on('error', reject); });
+}
 function validUser(id) { return USERS.some(u => u.id === id); }
 function api(req, res, url) {
   const user = url.searchParams.get('user') || req.headers['x-user-id'] || 'alex';
@@ -65,6 +73,10 @@ function api(req, res, url) {
   send(res, 404, { error: 'Not found.' });
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
+function apiHandler(req, res) {
+  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  return api(req, res, url);
+}
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   if (url.pathname.startsWith('/api/')) return api(req, res, url);
@@ -76,4 +88,4 @@ const server = http.createServer((req, res) => {
   fs.readFile(file, (err, data) => err ? send(res, 404, 'Not found', 'text/plain') : send(res, 200, data, MIME[path.extname(file)] || 'application/octet-stream'));
 });
 if (require.main === module) server.listen(process.env.PORT || 3000, () => console.log(`Folio is ready at http://localhost:${process.env.PORT || 3000}`));
-module.exports = { server, canAccess, USERS };
+module.exports = { server, apiHandler, canAccess, USERS };

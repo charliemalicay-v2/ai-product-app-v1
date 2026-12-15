@@ -5,8 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { markdownToHtml } = require('../public/markdown');
 process.env.FOLIO_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'folio-test-'));
-const { canAccess } = require('../server');
-const { server } = require('../server');
+const { canAccess, server } = require('../src/server');
 
 test('document access is limited to its owner and explicitly shared users', () => {
   const doc = { owner: 'alex', sharedWith: ['jules'] };

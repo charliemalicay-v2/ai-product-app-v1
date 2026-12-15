@@ -32,7 +32,7 @@ This runs the built-in Node test runner against document access rules.
 
 ## Deployment
 
-The app uses only Node built-ins and writes its JSON store to `data/documents.json`. Deploy it as a Node web service with `npm start` and a persistent disk mounted at the project `data` directory. Set `PORT` if the host does not supply it. The included JSON store is suitable for a focused demo, not concurrent multi-instance production use. For a public deployment, replace it with SQLite or a managed database and add real authentication before using real documents.
+Vercel serves files from `public/` as static assets and routes `/api/*` to the Node function in `api/[...path].js`. The local server still runs with `npm start`. Local documents are stored in `data/documents.json`; on Vercel the demo uses `/tmp/folio-data` so writes do not target the read-only deployment bundle. Vercel temporary storage is instance-local and does not survive an instance restart, so use a managed database before relying on deployed documents across sessions or function instances. No database integration is configured in this repository.
 
 ## Scope and known limits
 
