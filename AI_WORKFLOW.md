@@ -2,14 +2,18 @@
 
 ## Tools used
 
-OpenAI Codex was used as a coding assistant inside the local repository. It read the assignment, shaped a deliberately small product slice, and drafted the UI, server, documentation, and test.
+OpenAI Codex was used as a coding assistant in the repository. It helped implement the Folio UI, JSON API, access checks, import handling, tests, deployment wiring, and project documentation.
 
 ## Where it helped
 
-AI accelerated the initial scaffold and let the work cover the full document path quickly: seeded demo users, JSON persistence, access checks, formatting controls, responsive layout, and import handling. The assignment itself was treated as the source of truth for feature selection.
+AI accelerated the document lifecycle: seeded demo identities, create/edit/rename, autosave, Markdown and text import, and owner-managed sharing. The assignment remained the source of truth for scope. The final Vercel routing setup sends all `/api/*` paths through one serverless function so the in-memory demo store is consistent within a warm instance.
 
 ## Judgment and verification
 
-The design and scope were kept focused on document creation and shared editing. The implementation was reviewed and adjusted to let shared users edit content while reserving rename and access management for owners. File imports are escaped and limited to plain text and Markdown. A Node test checks the owner/shared/outsider access rule, and `npm test` is the automated verification step. Local browser walkthrough and hosted deployment remain to be completed before external review; no claim of live deployment or recording is made here.
+The implementation was reviewed to allow shared users to edit content while reserving rename and access management for owners. Import handling escapes source text and groups consecutive Markdown list items. The access tests cover owner/shared/outsider reads, rename restrictions, revoke behavior, and Markdown lists. `npm test` passes.
 
-No third-party AI-generated library or service code was added. The product remains intentionally clear about the limits of seeded identities and file-based persistence.
+The live production walkthrough at [ai-product-app-v1.vercel.app](https://ai-product-app-v1.vercel.app/) verified the seeded Alex and Jules documents, Sam's empty workspace, grant/revoke behavior, the refreshed share selector and disabled state, and Sam's access disappearing after revoke. The user is recording the 3–5 minute walkthrough and will upload the project folder to Drive; both links are pending in `SUBMISSION.md` and `walkthrough-video.txt`.
+
+## Limits
+
+The identities are seeded demo users rather than authenticated accounts. Deployed data is held in instance-local temporary storage; it is not durable or safe across cold starts or multiple instances. No third-party AI-generated library or service code was added.

@@ -1,19 +1,21 @@
 # Submission contents
 
-- `src/app.js` — Node HTTP API, persistence, seed users, and access rules
-- `api/[...path].js` — Vercel API function entry point
+- `src/app.js` — local Node server, API handler, persistence, seed users, and access rules
+- `api/handler.js` and `vercel.json` — single Vercel API function and API path rewrite
 - `public/` — responsive Folio document workspace
 - `test/access.test.js` — automated access, rename, revoke, and Markdown-list tests
+- `data/documents.json` — local demo document data
+- `package.json` — start and test scripts
 - `README.md` — local setup, demo accounts, and product limits
 - `ARCHITECTURE.md` — product and engineering choices
 - `AI_WORKFLOW.md` — AI use and verification note
-- `walkthrough-video.txt` — walkthrough recording status
+- `walkthrough-video.txt` — recording status and outline
 
 ## Review links
 
 - Live product URL: [https://ai-product-app-v1.vercel.app/](https://ai-product-app-v1.vercel.app/)
 - Google Drive folder: **Upload pending.**
-- Walkthrough video: **Not recorded yet.**
+- Walkthrough video: **Recording pending; user is taking over the recording.**
 
 ## Accounts
 
@@ -21,8 +23,8 @@ Use Alex Morgan (`alex`) or Jules Kim (`jules`) to see owner and shared access. 
 
 ## Delivery status
 
-Working: create, rename, rich-text edit, autosave/reopen, `.txt`/`.md` import, seeded-user sharing, and owned/shared distinction. The production app is deployed on Vercel and serves the workspace. Local JSON storage persists across restarts; deployed JSON data uses temporary instance storage. Share controls refresh the available-user list and grant-button state after each access change.
+Working and verified in the live production app: create, rename, rich-text edit, autosave/reopen, `.txt`/`.md` import, seeded-user sharing, and owned/shared distinction. The browser walkthrough covered Alex, Jules, and Sam; granting Sam updates the selector and disables the grant button when everyone has access, while revoking Sam restores the option and re-enables the button. Sam then sees an empty workspace. The production app is deployed on Vercel. Local JSON storage persists across restarts; deployed JSON data uses temporary instance storage and is not durable across cold starts or shared among instances.
 
-Incomplete: Google Drive packaging, recorded walkthrough, real authentication, and durable multi-instance-safe production storage.
+Pending: user-recorded walkthrough and Google Drive upload. Real authentication and durable multi-instance-safe production storage are outside this demo's current scope.
 
 Next: connect a managed database for durable production storage and replace demo identities with an authenticated setup if the deployment environment supports it.

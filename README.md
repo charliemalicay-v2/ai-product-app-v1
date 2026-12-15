@@ -32,7 +32,7 @@ This runs the built-in Node test runner against document access rules.
 
 ## Deployment
 
-Vercel serves files from `public/` as static assets and routes `/api/*` to the Node function in `api/[...path].js`. The local server still runs with `npm start`. Local documents are stored in `data/documents.json`; on Vercel the demo uses `/tmp/folio-data` so writes do not target the read-only deployment bundle. Vercel temporary storage is instance-local and does not survive an instance restart, so use a managed database before relying on deployed documents across sessions or function instances. No database integration is configured in this repository.
+Vercel serves files from `public/` as static assets and `vercel.json` rewrites `/api/*` through the single `api/handler.js` function. The handler forwards requests to the shared API in `src/app.js`. The local server still runs with `npm start`. Local documents are stored in `data/documents.json`; on Vercel the demo uses `/tmp/folio-data` so writes do not target the read-only deployment bundle. Vercel temporary storage is instance-local and does not survive an instance restart or span multiple instances, so use a managed database before relying on deployed documents across sessions. No database integration is configured in this repository.
 
 ## Scope and known limits
 

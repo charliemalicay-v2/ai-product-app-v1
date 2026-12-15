@@ -1,8 +1,12 @@
-Walkthrough video URL: Not recorded yet.
+Walkthrough video URL: Pending user recording.
+Google Drive folder URL: Pending upload.
 
-Suggested recording outline (3–5 minutes):
-1. Switch between Alex, Jules, and Sam to show owned/shared access.
-2. Create a document, format text, rename it, and refresh/reopen.
-3. Import a .txt or .md file and share a document with a teammate.
-4. Explain the deliberate scope cuts and the JSON persistence choice.
-5. Describe where Codex accelerated the work and how access behavior was verified.
+Suggested 3–5 minute outline:
+1. Introduce Folio and open the production app.
+2. Switch between Alex, Jules, and Sam to show owned/shared access.
+3. Open a shared document and demonstrate editing and autosave.
+4. As Alex, grant Sam access and show the share selector/button state update; switch to Sam and open the shared document.
+5. Revoke Sam's access, show the selector re-enable, and confirm Sam's workspace is empty.
+6. Close with the seeded-identity and temporary-storage limitations.
+
+Recording is pending while the user records it. Once recorded and uploaded, replace the status line above with a direct video link and add the Drive folder link.
