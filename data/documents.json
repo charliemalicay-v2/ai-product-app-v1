@@ -1,6 +1,24 @@
 {
   "documents": [
     {
+      "id": "0d7fc955-9a83-4627-a6d7-6716ea4950a6",
+      "title": "Untitled document",
+      "content": "<p></p>",
+      "owner": "alex",
+      "sharedWith": [],
+      "createdAt": "2026-12-15T06:02:20.668Z",
+      "updatedAt": "2026-12-15T06:02:20.668Z"
+    },
+    {
+      "id": "0e9cf722-e568-4e29-a82b-5550cceabf95",
+      "title": "Untitled document",
+      "content": "<p></p>",
+      "owner": "alex",
+      "sharedWith": [],
+      "createdAt": "2026-12-15T06:02:18.168Z",
+      "updatedAt": "2026-12-15T06:02:18.168Z"
+    },
+    {
       "id": "welcome-note",
       "title": "A clearer way to work together",
       "content": "<h1>A clearer way to work together</h1><p>Good work happens when the next step is easy to find.</p><p>This is your shared writing space. Try the toolbar, rename this document, or invite a teammate to shape the next draft.</p><h2>Start with the useful part</h2><ul><li>Write the decision down</li><li>Give every idea a clear owner</li><li>Keep the next step visible</li></ul><p><strong>Small note:</strong> changes save automatically as you write.</p>",
