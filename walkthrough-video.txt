@@ -1,5 +1,5 @@
 Walkthrough video URL: Pending user recording.
-Google Drive folder URL: Pending upload.
+Google Drive folder URL: https://drive.google.com/drive/folders/1tUKMTc3bGs0ABtl6hDfqYWYoXAf6r0z9?usp=sharing
 
 Suggested 3–5 minute outline:
 1. Introduce Folio and open the production app.
@@ -9,4 +9,4 @@ Suggested 3–5 minute outline:
 5. Revoke Sam's access, show the selector re-enable, and confirm Sam's workspace is empty.
 6. Close with the seeded-identity and temporary-storage limitations.
 
-Recording is pending while the user records it. Once recorded and uploaded, replace the status line above with a direct video link and add the Drive folder link.
+Recording is pending while the user records it. Once recorded, replace the status line above with a direct video link.
