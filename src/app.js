@@ -75,6 +75,13 @@ function api(req, res, url) {
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
 function apiHandler(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  const routedPath = url.searchParams.get('__folio_route');
+  if (routedPath !== null) {
+    url.searchParams.delete('__folio_route');
+    const pathname = `/api/${routedPath.replace(/^\/+/, '')}`;
+    req.url = `${pathname}${url.search}`;
+    url.pathname = pathname;
+  }
   return api(req, res, url);
 }
 const server = http.createServer((req, res) => {
